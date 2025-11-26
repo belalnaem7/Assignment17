@@ -1,0 +1,21 @@
+import { Controller, Get, Headers } from "@nestjs/common";
+import { AppService } from "./app.service";
+
+
+
+
+
+
+@Controller()
+export class AppController{
+    constructor (private readonly appService:AppService){}
+
+
+    @Get()
+    first(@Headers() age:any){
+        console.log({ age});
+        
+        return this.appService.first()
+    }
+
+}
